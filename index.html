@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Química Exprés | Joc d'elements</title>
+    <meta
+      name="description"
+      content="Joc interactiu per practicar els símbols i noms dels 50 elements químics més comuns."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-a"></div>
+    <div class="page-glow page-glow-b"></div>
+
+    <main class="shell">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Química interactiva</p>
+          <h1>Aprèn els símbols dels 50 elements més comuns jugant.</h1>
+          <p class="hero-text">
+            Tria el mode de joc, respon cada pregunta amb una de les quatre opcions i segueix el
+            marcador d'encerts i errades en temps real.
+          </p>
+
+          <div class="mode-picker" role="radiogroup" aria-label="Mode de joc">
+            <button
+              class="mode-card is-active"
+              type="button"
+              data-mode="name-to-symbol"
+              aria-pressed="true"
+            >
+              <span class="mode-card-kicker">Mode 1</span>
+              <strong>Nom → símbol</strong>
+              <span>Mostra el nom de l'element i 4 possibles símbols.</span>
+            </button>
+
+            <button
+              class="mode-card"
+              type="button"
+              data-mode="symbol-to-name"
+              aria-pressed="false"
+            >
+              <span class="mode-card-kicker">Mode 2</span>
+              <strong>Símbol → nom</strong>
+              <span>Mostra el símbol i 4 possibles noms.</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="scoreboard panel panel-inner">
+            <p class="scoreboard-label">Marcador</p>
+            <div class="score-grid">
+              <article class="score-card">
+                <span>Encerts</span>
+                <strong id="correct-count">0</strong>
+              </article>
+              <article class="score-card score-card-danger">
+                <span>Errades</span>
+                <strong id="wrong-count">0</strong>
+              </article>
+            </div>
+
+            <div class="mini-stats">
+              <div>
+                <span>Pregunta</span>
+                <strong id="question-number">1</strong>
+              </div>
+              <div>
+                <span>Millor ratxa</span>
+                <strong id="best-streak">0</strong>
+              </div>
+            </div>
+
+            <button id="reset-score" class="ghost-button" type="button">Reinicia marcador</button>
+          </div>
+
+          <div class="atoms-card panel panel-inner" aria-hidden="true">
+            <span class="atom atom-a">Na</span>
+            <span class="atom atom-b">O</span>
+            <span class="atom atom-c">Fe</span>
+            <span class="atom atom-d">C</span>
+            <span class="atom atom-e">Cl</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="game panel">
+        <div class="game-topbar">
+          <div>
+            <p class="eyebrow">Repte actual</p>
+            <h2 id="mode-title">Relaciona cada nom amb el seu símbol.</h2>
+          </div>
+          <span id="question-tag" class="question-tag">Nom → símbol</span>
+        </div>
+
+        <article class="question-card">
+          <p class="question-label" id="question-label">Quin és el símbol de...</p>
+          <div id="prompt-card" class="prompt-card">Hidrogen</div>
+          <p id="feedback" class="feedback" aria-live="polite">
+            Selecciona una resposta per començar la ronda.
+          </p>
+        </article>
+
+        <div id="answers" class="answers" aria-label="Opcions de resposta"></div>
+
+        <div class="game-actions">
+          <button id="next-question" class="primary-button" type="button">Nova pregunta</button>
+        </div>
+      </section>
+
+      <section class="info-strip">
+        <article class="info-pill">
+          <strong>50 elements</strong>
+          <span>Selecció centrada en els més habituals en context escolar i científic general.</span>
+        </article>
+        <article class="info-pill">
+          <strong>100% estàtica</strong>
+          <span>Sense build ni backend. Llesta per publicar directament a GitHub Pages.</span>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
